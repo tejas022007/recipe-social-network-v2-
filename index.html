@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopora - Online Shopping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/themes.css"><link rel="stylesheet" href="css/animations.css"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="snowLayer"></div><div id="themeRipple"></div>
+<div class="searchBackdrop" id="searchBackdrop" onclick="closeSearch()"></div>
+<header class="header glass" id="siteHeader">
+  <a class="logo" href="#" onclick="goHome();return false"><span class="logoMark">S</span>shop<span>ora</span></a>
+  <button class="deliver" onclick="toast('Delivery location: India')"><small>Deliver to</small><b>📍 India</b></button>
+  <div class="searchShell" id="searchShell">
+    <label class="searchBar" id="searchBar"><span class="searchIcon">⌕</span><input id="searchInput" placeholder="Search headphones, shoes, phones and more" autocomplete="off"><button type="button" onclick="submitSearch()">Search</button></label>
+    <div class="searchPanel" id="searchPanel">
+      <small class="panelLabel">TRENDING SEARCHES</small>
+      <div class="trendChips">
+        <button onclick="setSearchTerm('headphones')">🎧 Headphones</button>
+        <button onclick="setSearchTerm('smartwatch')">⌚ Smartwatch</button>
+        <button onclick="setSearchTerm('shoes')">👟 Shoes</button>
+        <button onclick="setSearchTerm('smartphone')">📱 5G Phone</button>
+        <button onclick="setSearchTerm('perfume')">✨ Perfume</button>
+        <button onclick="setSearchTerm('air fryer')">🍟 Air Fryer</button>
+      </div>
+      <small class="panelLabel">SHOP QUICKLY</small>
+      <div class="quickCats">
+        <button onclick="setCategory('Electronics')">📱 Electronics</button>
+        <button onclick="setCategory('Fashion')">👕 Fashion</button>
+        <button onclick="setCategory('Home')">🏠 Home</button>
+        <button onclick="setCategory('Beauty')">✨ Beauty</button>
+        <button onclick="setCategory('Sports')">👟 Sports</button>
+      </div>
+    </div>
+  </div>
+  <nav class="headActions">
+    <button onclick="showWishlist()" title="Wishlist">♡<small>Wishlist</small></button>
+    <button onclick="openCart()" title="Cart">🛒<small>Cart</small><em id="cartBadge">0</em></button>
+    <button class="iconBtn" id="settingsBtn" onclick="openSettings()" title="Settings">⚙<small>Settings</small></button>
+    <button class="avatarBtn" id="profileBtn" onclick="openProfile()" title="Profile">S</button>
+  </nav>
+</header>
+
+<nav class="catStrip" id="catStrip"></nav>
+
+<main id="mainContent">
+<section class="hero">
+  <img src="images/hero.webp" alt="Shopora shopping">
+  <div class="heroText">
+    <span class="pill heroItem" style="--i:0">● Great Indian Sale is LIVE</span>
+    <h1 class="heroItem" style="--i:1">Everything you love.<br><span>Delivered fast.</span></h1>
+    <p class="heroItem" style="--i:2">Electronics, fashion, home and beauty at honest prices, with easy returns and Cash on Delivery.</p>
+    <div class="heroBtns heroItem" style="--i:3"><button class="primary" onclick="scrollToProducts()">Shop Now →</button><button class="ghost" onclick="setCategory('Electronics')">Electronics Sale</button></div>
+    <div class="stats heroItem" style="--i:4"><div><b>10 Lakh+</b><small>Happy customers</small></div><div><b>4.8 ★</b><small>Average rating</small></div><div><b>2-Day</b><small>Fast delivery</small></div></div>
+  </div>
+</section>
+
+<section class="section"><div class="secHead"><div><small>SHOP BY CATEGORY</small><h2>What are you looking for?</h2></div></div><div class="catGrid" id="catGrid"></div></section>
+
+<section class="section dealBox" id="dealsSection">
+  <div class="secHead"><div><small>⚡ FLASH DEALS</small><h2>Deals ending soon</h2></div><div class="timer">Ends in <b id="countdown">--:--:--</b></div></div>
+  <div class="dealRow" id="dealRow"></div>
+</section>
+
+<section class="section" id="productsSection">
+  <div class="secHead"><div><small>RECOMMENDED FOR YOU</small><h2 id="resultTitle">All Products</h2></div>
+  <select id="sortSelect"><option value="popular">Sort: Popular</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="rating">Rating: High</option><option value="discount">Discount</option></select></div>
+  <div class="productGrid" id="productGrid"></div>
+  <p class="empty" id="emptyMsg" hidden>No product found. Try another search.</p>
+</section>
+
+<section class="features">
+  <div>🚚<b>Free Delivery</b><small>On orders above ₹499</small></div>
+  <div>↩️<b>7-Day Returns</b><small>Easy, no questions asked</small></div>
+  <div>🔒<b>Secure Payments</b><small>UPI, Card and COD</small></div>
+  <div>🎧<b>24×7 Support</b><small>Help whenever you need</small></div>
+</section>
+</main>
+
+<footer><b>shopora</b><p>E-commerce internship project • HTML • CSS • JavaScript • Firebase ready</p><small>Prices include GST. Demo store for learning.</small></footer>
+
+<nav class="bottomPill glass" id="bottomPill">
+  <span class="pillIndicator" id="pillIndicator"></span>
+  <button class="active" onclick="goHome(this)"><span class="navIcon">⌂</span><small>Home</small></button>
+  <button onclick="focusSearch(this)"><span class="navIcon">⌕</span><small>Search</small></button>
+  <button onclick="scrollToProducts(this)"><span class="navIcon">▦</span><small>Shop</small></button>
+  <button onclick="openCart(this)"><span class="navIcon">🛒</span><small>Cart</small><em id="cartBadge2">0</em></button>
+  <button onclick="openProfile(this,true)"><span class="navIcon">◉</span><small>Profile</small></button>
+</nav>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<aside class="cartDrawer" id="cartDrawer">
+  <div class="drawerHead"><h3>Your Cart <span id="cartCount"></span></h3><button onclick="closeAll()">✕</button></div>
+  <div id="cartItems"></div>
+  <div class="cartFoot" id="cartFoot"></div>
+</aside>
+
+<div class="modalWrap" id="productModal"><div class="modal productModal" id="productModalBox"></div></div>
+
+<div class="panelWrap" id="profileModal" onclick="if(event.target===this)closeAll()"><div class="anchoredPanel profilePanel">
+  <button class="closeX" onclick="closeAll()">✕</button>
+  <div class="profileTop staggerItem" style="--i:0"><div class="bigAvatar">S</div><div><h3>Guest User</h3><p>Login to sync orders and wishlist</p></div></div>
+  <div class="profileGrid staggerItem" style="--i:1"><div><b id="orderCount">0</b><small>Orders</small></div><div><b id="wishCount">0</b><small>Wishlist</small></div><div><b id="cartCount2">0</b><small>In Cart</small></div></div>
+  <div class="menuList">
+    <button class="menuRow staggerItem" style="--i:2" onclick="closeAll();openProfile()"><span>📦 My Orders</span><b>›</b></button>
+    <button class="menuRow staggerItem" style="--i:3" onclick="closeAll();showWishlist()"><span>♡ My Wishlist</span><b>›</b></button>
+    <button class="menuRow staggerItem" style="--i:4" onclick="openCart()"><span>🛒 My Cart</span><b>›</b></button>
+    <button class="menuRow staggerItem" style="--i:5" onclick="openSettings()"><span>⚙ Settings</span><b>›</b></button>
+  </div>
+  <div id="orderList" class="staggerItem" style="--i:6"></div>
+  <button class="googleBtn staggerItem" style="--i:7" onclick="toast('Add your Firebase config in js/firebase-config.js to enable Google login')"><b>G</b> Continue with Google</button>
+  <button class="primary wide staggerItem" style="--i:8" onclick="toast('Demo login successful. Welcome to Shopora!')">Continue as Guest</button>
+</div></div>
+
+<div class="panelWrap" id="settingsModal" onclick="if(event.target===this)closeAll()"><div class="anchoredPanel settingsPanel">
+  <button class="closeX" onclick="closeAll()">✕</button>
+  <div class="staggerItem" style="--i:0"><small class="panelLabel">SETTINGS</small><h3 class="panelTitle">Appearance</h3><p class="muted">Theme changes smoothly on the full website.</p></div>
+  <div class="themeGrid">
+    <button class="themeCard staggerItem" style="--i:1" data-theme-btn="emerald" onclick="setTheme('emerald',event)"><span class="themeDots"><i style="background:#14795c"></i><i style="background:#eef5f0"></i><i style="background:#f2b705"></i></span><b>🌿 Emerald</b><small>Forest soft green</small><em class="themeCheck">✓</em></button>
+    <button class="themeCard staggerItem" style="--i:2" data-theme-btn="dark" onclick="setTheme('dark',event)"><span class="themeDots"><i style="background:#2fbf8f"></i><i style="background:#0e1713"></i><i style="background:#f2b705"></i></span><b>🌙 Dark</b><small>Deep pine night</small><em class="themeCheck">✓</em></button>
+    <button class="themeCard staggerItem" style="--i:3" data-theme-btn="ocean" onclick="setTheme('ocean',event)"><span class="themeDots"><i style="background:#1677a8"></i><i style="background:#edf4f8"></i><i style="background:#7fc8bc"></i></span><b>🌊 Ocean</b><small>Seafoam and sand</small><em class="themeCheck">✓</em></button>
+    <button class="themeCard staggerItem" style="--i:4" data-theme-btn="lavender" onclick="setTheme('lavender',event)"><span class="themeDots"><i style="background:#7357b8"></i><i style="background:#f3f0f8"></i><i style="background:#e8b4d8"></i></span><b>💜 Lavender</b><small>Soft purple calm</small><em class="themeCheck">✓</em></button>
+  </div>
+  <label class="toggleRow staggerItem" style="--i:5"><span>❄ Snow falling effect<small>Small soft snow, touch will not block</small></span><input class="switch" type="checkbox" id="snowToggle" onchange="toggleSnow(this.checked)"></label>
+  <label class="toggleRow staggerItem" style="--i:6"><span>🔔 Offer notifications<small>Sale and price-drop alerts</small></span><input class="switch" type="checkbox" checked onchange="toast(this.checked?'Offer notifications ON':'Offer notifications OFF')"></label>
+  <label class="toggleRow staggerItem" style="--i:7"><span>🚚 Delivery updates<small>Order shipped and delivered alerts</small></span><input class="switch" type="checkbox" checked onchange="toast(this.checked?'Delivery updates ON':'Delivery updates OFF')"></label>
+  <div class="aboutBox staggerItem" style="--i:8"><b>Shopora</b><small>Version 2.0 • Animation update</small></div>
+</div></div>
+
+<div class="modalWrap" id="checkoutModal"><div class="modal checkoutModal">
+  <button class="closeX" onclick="closeAll()">✕</button><h3>Checkout</h3><p class="muted">Delivery details</p>
+  <form onsubmit="placeOrder(event)">
+    <input required placeholder="Full name"><input required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+    <input required placeholder="Full address, city, PIN code">
+    <div class="payRow"><label><input type="radio" name="pay" checked> UPI</label><label><input type="radio" name="pay"> Cash on Delivery</label><label><input type="radio" name="pay"> Card</label></div>
+    <div id="checkoutTotal"></div>
+    <button class="primary wide">Place Order →</button>
+  </form>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script src="js/products.js"></script><script src="js/cart.js"></script><script src="js/firebase-config.js"></script><script src="js/app.js"></script>
+</body></html>

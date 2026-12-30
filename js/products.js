@@ -1,0 +1,18 @@
+const PRODUCTS=[
+{id:1,name:"Noise-Cancelling Wireless Headphones",brand:"SoundMax",category:"Electronics",price:2999,mrp:7999,rating:4.6,reviews:28431,image:"images/headphones.webp",tag:"Bestseller",desc:"40-hour battery, deep bass and clear calls for music, classes and travel."},
+{id:2,name:"Smartwatch with AMOLED Display & Calling",brand:"FitPro",category:"Electronics",price:1999,mrp:5999,rating:4.4,reviews:19204,image:"images/smartwatch.webp",tag:"Trending",desc:"Heart-rate, SpO2, sleep tracking, Bluetooth calling and 7-day battery."},
+{id:3,name:"Lightweight Running Shoes for Men & Women",brand:"RunFlex",category:"Sports",price:1499,mrp:3999,rating:4.5,reviews:12876,image:"images/shoes.webp",tag:"New",desc:"Breathable mesh, soft cushion sole and all-day comfort for running and daily wear."},
+{id:4,name:"5G Smartphone 8GB RAM 128GB Storage",brand:"Nova",category:"Electronics",price:14999,mrp:21999,rating:4.7,reviews:34120,image:"images/smartphone.webp",tag:"5G",desc:"Fast 5G, 50MP camera, 5000mAh battery and smooth 120Hz display."},
+{id:5,name:"Water-Resistant Travel Backpack 35L",brand:"UrbanPack",category:"Fashion",price:999,mrp:2499,rating:4.5,reviews:9865,image:"images/backpack.webp",tag:"Value Pack",desc:"Laptop sleeve, 3 compartments and strong zips for college, office and travel."},
+{id:6,name:"UV-Protected Stylish Sunglasses",brand:"EyeStyle",category:"Fashion",price:599,mrp:1999,rating:4.3,reviews:7642,image:"images/sunglasses.webp",tag:"70% Off",desc:"Lightweight frame with UV400 protection for a sharp everyday look."},
+{id:7,name:"Air Fryer 4.5L with Digital Display",brand:"HomeChef",category:"Home",price:4499,mrp:9999,rating:4.6,reviews:15432,image:"images/airfryer.webp",tag:"Home Pick",desc:"Oil-free crispy snacks, 8 preset modes and easy-clean non-stick basket."},
+{id:8,name:"Long-Lasting Premium Perfume 100ml",brand:"Aroma",category:"Beauty",price:799,mrp:1799,rating:4.4,reviews:11209,image:"images/perfume.webp",tag:"Premium",desc:"Fresh woody fragrance that stays 8-10 hours, perfect for daily and party wear."},
+{id:9,name:"Studio Bass Headphones - Blue Edition",brand:"SoundMax",category:"Electronics",price:2499,mrp:6999,rating:4.5,reviews:9034,image:"images/headphones.webp",tag:"Limited",hue:55,desc:"Same powerful sound in a fresh colour, with fast charging and soft ear cushions."},
+{id:10,name:"Fitness Smart Band with Sleep Tracking",brand:"FitPro",category:"Sports",price:1299,mrp:3499,rating:4.2,reviews:8451,image:"images/smartwatch.webp",tag:"Fitness",hue:35,desc:"Track steps, calories, workouts and sleep with a bright, slim display."},
+{id:11,name:"Daily Comfort Sneakers - Sunset Edition",brand:"RunFlex",category:"Sports",price:1299,mrp:3299,rating:4.4,reviews:6920,image:"images/shoes.webp",tag:"New Colour",hue:-45,desc:"Soft sole and stylish colour for college, walking and everyday outfits."},
+{id:12,name:"Luxury Gift Perfume - Rose Edition",brand:"Aroma",category:"Beauty",price:899,mrp:1999,rating:4.6,reviews:5218,image:"images/perfume.webp",tag:"Gift Ready",hue:65,desc:"Elegant gift-ready fragrance with a soft floral and musk finish."}
+];
+const CATEGORIES=[
+{name:"All",icon:"🛍️",sub:"Everything"},{name:"Electronics",icon:"📱",sub:"Phones & gadgets"},
+{name:"Fashion",icon:"👕",sub:"Style daily"},{name:"Home",icon:"🏠",sub:"Kitchen & living"},
+{name:"Beauty",icon:"✨",sub:"Glow & care"},{name:"Sports",icon:"👟",sub:"Fitness gear"}];

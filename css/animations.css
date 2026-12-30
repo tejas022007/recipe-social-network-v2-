@@ -1,0 +1,70 @@
+/* Shopora V2 animation system
+   Reference pattern: blog v5 + recipe v5
+   - Tab/page: cascade, not one flat fade
+   - Search: pill expands into professional popup, 1000ms, interruptible
+   - Profile/Settings: panel grows from its own button, inner items stagger
+   - Theme: full-page colour crossfade, 800ms
+   Motion uses transform, opacity and filter only, for 144Hz smoothness. */
+
+@keyframes tabCascade{
+  0%{opacity:0;transform:translateY(34px) scale(.975);filter:blur(7px)}
+  55%{opacity:1;filter:blur(1.5px)}
+  100%{opacity:1;transform:none;filter:blur(0)}
+}
+@keyframes cardCascade{
+  0%{opacity:0;transform:translateY(38px) scale(.94);filter:blur(6px)}
+  60%{opacity:1;filter:blur(1px)}
+  100%{opacity:1;transform:none;filter:blur(0)}
+}
+@keyframes heroZoom{from{transform:scale(1.09)}to{transform:scale(1)}}
+@keyframes heroItemIn{
+  from{opacity:0;transform:translateY(28px);filter:blur(6px)}
+  to{opacity:1;transform:none;filter:blur(0)}
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes toastIn{
+  0%{opacity:0;transform:translate(-50%,24px) scale(.9);filter:blur(5px)}
+  65%{opacity:1;transform:translate(-50%,-3px) scale(1.02);filter:blur(0)}
+  100%{opacity:1;transform:translate(-50%,0) scale(1)}
+}
+@keyframes snowFall{to{transform:translateY(110vh) rotate(320deg)}}
+@keyframes checkPop{0%{transform:scale(.35);opacity:0}65%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+@keyframes heartPop{0%{transform:scale(1)}40%{transform:scale(1.45) rotate(-8deg)}70%{transform:scale(.88)}100%{transform:scale(1)}}
+@keyframes badgePop{0%{transform:scale(1)}45%{transform:scale(1.55)}100%{transform:scale(1)}}
+@keyframes iconPop{0%{transform:scale(.72) translateY(3px)}60%{transform:scale(1.22) translateY(-2px)}100%{transform:scale(1)}}
+@keyframes themeCheckPop{0%{transform:scale(.3) rotate(-30deg);opacity:0}65%{transform:scale(1.25) rotate(5deg);opacity:1}100%{transform:scale(1);opacity:1}}
+
+/* First opening + every tab opening */
+main.tabEnter>.hero,main.tabEnter>.section,main.tabEnter>.features{
+  animation:tabCascade 700ms var(--ios) both;
+}
+main.tabEnter>.hero{animation-delay:0ms}
+main.tabEnter>.section:nth-of-type(2){animation-delay:90ms}
+main.tabEnter>.section:nth-of-type(3){animation-delay:170ms}
+main.tabEnter>.section:nth-of-type(4){animation-delay:250ms}
+main.tabEnter>.features{animation-delay:330ms}
+.hero>img{animation:heroZoom 1200ms var(--ios) both}
+.heroItem{animation:heroItemIn 700ms var(--ios) both;animation-delay:calc(120ms + var(--i)*95ms)}
+
+/* Cards cascade one by one, like blog/recipe feed opening */
+.productGrid.cascade .productCard,.dealRow.cascade .productCard{
+  animation:cardCascade 700ms var(--ios) both;
+  animation-delay:calc(var(--i)*58ms);
+}
+.catGrid.cascade .catCard{animation:cardCascade 700ms var(--ios) both;animation-delay:calc(var(--i)*55ms)}
+.catStrip.cascade button{animation:cardCascade 600ms var(--ios) both;animation-delay:calc(var(--i)*45ms)}
+
+/* Small press feedback everywhere */
+button{transition:transform 260ms var(--spring)}
+button:active{transform:scale(.955)}
+.heart.pop{animation:heartPop 520ms var(--spring) both}
+.popBadge{animation:badgePop 520ms var(--spring) both}
+.bottomPill button.active .navIcon{animation:iconPop 560ms var(--spring) both}
+.toast.show{animation:toastIn 620ms var(--spring) both}
+.snowFlake{position:fixed;top:-20px;z-index:5;pointer-events:none;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.18);animation:snowFall linear forwards}
+.successCheck{animation:checkPop 700ms var(--spring) both}
+.themeCard.active .themeCheck{animation:themeCheckPop 560ms var(--spring) both}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
